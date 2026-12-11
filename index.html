@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ставки на Обухова - АВИАФАРМ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        /* Логотип АВИАФАРМ */
+        .logo-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .logo-svg {
+            width: 220px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+        .logo-text {
+            font-size: 2.5em;
+            font-weight: 900;
+            color: #003d7a;
+            letter-spacing: 8px;
+            font-family: 'Arial Black', 'Segoe UI', sans-serif;
+            text-transform: uppercase;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .section h2 {
+            color: #444;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        .form-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        select, input[type="time"] {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        button.danger {
+            background: #dc3545;
+        }
+        button.danger:hover {
+            background: #c82333;
+        }
+        button.success {
+            background: #28a745;
+        }
+        button.success:hover {
+            background: #218838;
+        }
+        button.warning {
+            background: #ffc107;
+            color: #333;
+        }
+        button.warning:hover {
+            background: #e0a800;
+        }
+        button.secondary {
+            background: #6c757d;
+        }
+        button.secondary:hover {
+            background: #5a6268;
+        }
+        button.absent {
+            background: #dc3545;
+            color: white;
+            font-weight: bold;
+            border: 2px solid #a71d2a;
+        }
+        button.absent:hover {
+            background: #c82333;
+        }
+        button.absent.active {
+            background: #a71d2a;
+            box-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #003d7a;
+            color: white;
+        }
+        tr:hover {
+            background: #f1f1f1;
+        }
+        .winner {
+            background: #d4edda !important;
+            font-weight: bold;
+        }
+        .disqualified {
+            background: #f8d7da !important;
+            color: #721c24;
+        }
+        .no-show {
+            background: #fff3cd !important;
+            color: #856404;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-top: 4px solid #003d7a;
+        }
+        .stat-card h3 {
+            color: #003d7a;
+            margin-bottom: 10px;
+        }
+        .stat-card .number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+        }
+        .date-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .alert {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .rating-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .tab {
+            padding: 8px 16px;
+            background: #e9ecef;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .tab.active {
+            background: #003d7a;
+            color: white;
+        }
+        .rating-list {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .rating-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .rating-item:last-child {
+            border-bottom: none;
+        }
+        .rating-position {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #003d7a;
+            min-width: 40px;
+        }
+        .rating-name {
+            flex: 1;
+            font-size: 1.1em;
+            margin-left: 10px;
+        }
+        .rating-wins {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #28a745;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #e9ecef;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .footer .footer-logo {
+            color: #003d7a;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        .badge-arrived {
+            background: #28a745;
+            color: white;
+        }
+        .badge-absent {
+            background: #dc3545;
+            color: white;
+        }
+        .buttons-row {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Логотип АВИАФАРМ -->
+        <div class="logo-header">
+            <svg class="logo-svg" viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+                <!-- Рамка-ромб -->
+                <path d="M 100 130 L 250 30 L 400 130 L 250 230 Z" fill="none" stroke="#003d7a" stroke-width="12" stroke-linejoin="round"/>
+                
+                <!-- Самолет (стилизация) -->
+                <!-- Фюзеляж -->
+                <path d="M 180 130 L 320 130 L 340 120 L 340 140 L 320 130 Z" fill="#003d7a"/>
+                <!-- Левое крыло -->
+                <path d="M 200 130 L 250 70 L 270 70 L 230 130 Z" fill="#003d7a"/>
+                <!-- Правое крыло -->
+                <path d="M 300 130 L 250 70 L 270 70 L 310 130 Z" fill="#003d7a"/>
+                <!-- Хвост -->
+                <path d="M 170 130 L 200 90 L 215 90 L 190 130 Z" fill="#003d7a"/>
+                <!-- Нос -->
+                <path d="M 320 130 L 360 125 L 360 135 L 320 130 Z" fill="#003d7a"/>
+                
+                <!-- Стрелка вниз под ромбом -->
+                <path d="M 250 240 L 250 270 L 235 270 L 250 290 L 265 270 L 250 270 Z" fill="#003d7a"/>
+            </svg>
+            <div class="logo-text">АВИАФАРМ</div>
+        </div>
+
+        <h1>🎯 Ставки на время прихода Обухова</h1>
+        <p class="subtitle">Будни с 09:00</p>
+
+        <div class="section">
+            <h2>📅 Текущий день</h2>
+            <div class="date-nav">
+                <button onclick="changeDate(-1)">← Предыдущий</button>
+                <span id="currentDate" style="font-size: 1.2em; font-weight: bold;"></span>
+                <button onclick="changeDate(1)">Следующий →</button>
+            </div>
+            <div id="dayStatus"></div>
+        </div>
+
+        <div class="section">
+            <h2>💰 Сделать ставку</h2>
+            <div class="form-group">
+                <select id="participant">
+                    <option value="">Выберите участника</option>
+                    <option value="Юля">Юля</option>
+                    <option value="Женя">Женя</option>
+                    <option value="Катя">Катя</option>
+                    <option value="Влад">Влад</option>
+                    <option value="Сергей">Сергей</option>
+                </select>
+                <input type="time" id="betTime" value="09:15" step="300">
+                <button onclick="placeBet()">Сделать ставку</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Ставки на сегодня</h2>
+            <table id="betsTable">
+                <thead>
+                    <tr>
+                        <th>Участник</th>
+                        <th>Ставка</th>
+                        <th>Разница</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="betsBody"></tbody>
+            </table>
+            <div class="buttons-row">
+                <input type="time" id="actualTime" value="09:00" step="300">
+                <button class="success" onclick="setActualTime()">✅ Зафиксировать время прихода</button>
+                <button class="absent" id="absentBtn" onclick="markAbsent()">❌ Обухов не пришел</button>
+                <button class="secondary" onclick="clearDay()">🗑 Очистить день</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🏆 Рейтинг</h2>
+            <div class="rating-tabs">
+                <button class="tab active" onclick="showRating('week')">Неделя</button>
+                <button class="tab" onclick="showRating('month')">Месяц</button>
+                <button class="tab" onclick="showRating('year')">Год</button>
+                <button class="tab" onclick="showRating('all')">Всё время</button>
+            </div>
+            <div class="rating-list" id="ratingList"></div>
+        </div>
+
+        <div class="section">
+            <h2>📈 Общая статистика</h2>
+            <div class="stats-grid" id="statsGrid"></div>
+        </div>
+
+        <div class="section">
+            <h2>📜 История побед</h2>
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Время прихода</th>
+                        <th>Победитель</th>
+                        <th>Ставка</th>
+                        <th>Разница</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <span class="footer-logo">АВИАФАРМ</span> • Система учета ставок © 2026
+        </div>
+    </div>
+
+    <script>
+        const PARTICIPANTS = ['Юля', 'Женя', 'Катя', 'Влад', 'Сергей'];
+        let currentDate = new Date();
+        let data = loadData();
+        let currentRatingPeriod = 'week';
+
+        function loadData() {
+            const saved = localStorage.getItem('obuhovBets');
+            return saved ? JSON.parse(saved) : { days: {} };
+        }
+
+        function saveData() {
+            localStorage.setItem('obuhovBets', JSON.stringify(data));
+        }
+
+        function getDateKey(date) {
+            return date.toISOString().split('T')[0];
+        }
+
+        function isWeekday(date) {
+            const day = date.getDay();
+            return day !== 0 && day !== 6;
+        }
+
+        function changeDate(delta) {
+            currentDate.setDate(currentDate.getDate() + delta);
+            updateDisplay();
+        }
+
+        function placeBet() {
+            const participant = document.getElementById('participant').value;
+            const time = document.getElementById('betTime').value;
+            
+            if (!participant) {
+                alert('Выберите участника');
+                return;
+            }
+            if (!time) {
+                alert('Укажите время');
+                return;
+            }
+
+            const dateKey = getDateKey(currentDate);
+            if (!data.days[dateKey]) {
+                data.days[dateKey] = { bets: [], actualTime: null, absent: false };
+            }
+
+            if (data.days[dateKey].absent) {
+                alert('Обухов уже отмечен как не пришедший. Сначала отмените этот статус.');
+                return;
+            }
+
+            const existingBet = data.days[dateKey].bets.find(b => b.participant === participant);
+            if (existingBet) {
+                if (!confirm(`${participant} уже сделал ставку. Заменить?`)) {
+                    return;
+                }
+                existingBet.time = time;
+            } else {
+                data.days[dateKey].bets.push({ participant, time });
+            }
+
+            saveData();
+            updateDisplay();
+        }
+
+        function deleteBet(participant) {
+            const dateKey = getDateKey(currentDate);
+            if (!data.days[dateKey]) return;
+
+            data.days[dateKey].bets = data.days[dateKey].bets.filter(b => b.participant !== participant);
+            saveData();
+            updateDisplay();
+        }
+
+        function setActualTime() {
+            const time = document.getElementById('actualTime').value;
+            if (!time) {
+                alert('Укажите время прихода');
+                return;
+            }
+
+            const dateKey = getDateKey(currentDate);
+            if (!data.days[dateKey] || data.days[dateKey].bets.length === 0) {
+                alert('Нет ставок для этого дня');
+                return;
+            }
+
+            if (data.days[dateKey].absent) {
+                if (!confirm('Обухов отмечен как не пришедший. Снять этот статус и зафиксировать время?')) {
+                    return;
+                }
+                data.days[dateKey].absent = false;
+            }
+
+            data.days[dateKey].actualTime = time;
+            saveData();
+            updateDisplay();
+        }
+
+        function markAbsent() {
+            const dateKey = getDateKey(currentDate);
+            if (!data.days[dateKey]) {
+                data.days[dateKey] = { bets: [], actualTime: null, absent: false };
+            }
+
+            if (data.days[dateKey].bets.length === 0) {
+                if (!confirm('Ставок на сегодня нет. Все равно отметить что Обухов не пришел?')) {
+                    return;
+                }
+            }
+
+            if (data.days[dateKey].actualTime) {
+                if (!confirm('Время прихода уже зафиксировано. Отменить его и отметить что Обухов не пришел?')) {
+                    return;
+                }
+                data.days[dateKey].actualTime = null;
+            }
+
+            data.days[dateKey].absent = !data.days[dateKey].absent;
+            saveData();
+            updateDisplay();
+        }
+
+        function clearDay() {
+            if (!confirm('Очистить все данные за этот день?')) {
+                return;
+            }
+
+            const dateKey = getDateKey(currentDate);
+            delete data.days[dateKey];
+            saveData();
+            updateDisplay();
+        }
+
+        function timeToMinutes(time) {
+            const [h, m] = time.split(':').map(Number);
+            return h * 60 + m;
+        }
+
+        function calculateWinner(bets, actualTime, absent) {
+            if (absent) return null;
+            if (!actualTime) return null;
+
+            const actualMinutes = timeToMinutes(actualTime);
+            let winner = null;
+            let minDiff = Infinity;
+
+            bets.forEach(bet => {
+                const betMinutes = timeToMinutes(bet.time);
+                const diff = actualMinutes - betMinutes;
+                
+                if (diff > 5) {
+                    return;
+                }
+                
+                const absDiff = Math.abs(diff);
+                if (absDiff < minDiff) {
+                    minDiff = absDiff;
+                    winner = bet.participant;
+                }
+            });
+
+            return winner;
+        }
+
+        function updateDisplay() {
+            const dateKey = getDateKey(currentDate);
+            const dateStr = currentDate.toLocaleDateString('ru-RU', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            document.getElementById('currentDate').textContent = dateStr;
+
+            const statusDiv = document.getElementById('dayStatus');
+            if (!isWeekday(currentDate)) {
+                statusDiv.innerHTML = '<div class="alert alert-warning">⚠️ Выходной день. Ставки принимаются только в будни.</div>';
+            } else {
+                const dayData = data.days[dateKey];
+                if (dayData && dayData.absent) {
+                    statusDiv.innerHTML = '<div class="alert alert-danger">🚫 Обухов не пришел сегодня. Все ставки проиграны.</div>';
+                } else if (dayData && dayData.actualTime) {
+                    statusDiv.innerHTML = `<div class="alert alert-success">✅ Обухов пришел в ${dayData.actualTime}</div>`;
+                } else {
+                    statusDiv.innerHTML = '<div class="alert alert-info">⏳ Рабочий день. Ожидается приход Обухова.</div>';
+                }
+            }
+
+            // Обновляем вид кнопки "Обухов не пришел"
+            const absentBtn = document.getElementById('absentBtn');
+            const dayData = data.days[dateKey];
+            if (dayData && dayData.absent) {
+                absentBtn.classList.add('active');
+                absentBtn.textContent = '✅ Отменить (не пришел)';
+            } else {
+                absentBtn.classList.remove('active');
+                absentBtn.textContent = '❌ Обухов не пришел';
+            }
+
+            const betsBody = document.getElementById('betsBody');
+            betsBody.innerHTML = '';
+
+            if (dayData && dayData.bets.length > 0) {
+                const winner = dayData.actualTime ? calculateWinner(dayData.bets, dayData.actualTime, dayData.absent) : null;
+
+                dayData.bets.forEach(bet => {
+                    const row = document.createElement('tr');
+                    
+                    let diff = '-';
+                    let status = '-';
+                    
+                    if (dayData.absent) {
+                        status = '❌ Не пришел — проигрыш';
+                        row.className = 'no-show';
+                    } else if (dayData.actualTime) {
+                        if (bet.participant === winner) {
+                            row.className = 'winner';
+                        }
+                        
+                        const actualMin = timeToMinutes(dayData.actualTime);
+                        const betMin = timeToMinutes(bet.time);
+                        const diffMin = actualMin - betMin;
+                        
+                        if (diffMin > 5) {
+                            diff = `+${diffMin} мин`;
+                            status = '❌ Дисквалифицирован';
+                            row.className = 'disqualified';
+                        } else {
+                            diff = `${Math.abs(diffMin)} мин`;
+                            status = bet.participant === winner ? '🏆 Победитель' : '✓ В игре';
+                        }
+                    }
+
+                    row.innerHTML = `
+                        <td>${bet.participant}</td>
+                        <td>${bet.time}</td>
+                        <td>${diff}</td>
+                        <td>${status}</td>
+                        <td>
+                            <button class="danger" onclick="deleteBet('${bet.participant}')">Удалить</button>
+                        </td>
+                    `;
+                    betsBody.appendChild(row);
+                });
+            } else {
+                betsBody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">Нет ставок</td></tr>';
+            }
+
+            updateStats();
+            updateHistory();
+            updateRating();
+        }
+
+        function updateStats() {
+            const stats = {};
+            PARTICIPANTS.forEach(p => {
+                stats[p] = { wins: 0, totalBets: 0, losses: 0 };
+            });
+
+            Object.values(data.days).forEach(day => {
+                if (day.actualTime && !day.absent) {
+                    const winner = calculateWinner(day.bets, day.actualTime, day.absent);
+                    if (winner) {
+                        stats[winner].wins++;
+                    }
+                    if (winner) {
+                        day.bets.forEach(bet => {
+                            if (bet.participant !== winner) {
+                                const actualMin = timeToMinutes(day.actualTime);
+                                const betMin = timeToMinutes(bet.time);
+                                if (actualMin - betMin > 5) {
+                                    stats[bet.participant].losses++;
+                                }
+                            }
+                        });
+                    }
+                } else if (day.absent) {
+                    day.bets.forEach(bet => {
+                        stats[bet.participant].losses++;
+                    });
+                }
+                day.bets.forEach(bet => {
+                    stats[bet.participant].totalBets++;
+                });
+            });
+
+            const statsGrid = document.getElementById('statsGrid');
+            statsGrid.innerHTML = '';
+
+            PARTICIPANTS.forEach(participant => {
+                const card = document.createElement('div');
+                card.className = 'stat-card';
+                card.innerHTML = `
+                    <h3>${participant}</h3>
+                    <div class="number">${stats[participant].wins}</div>
+                    <div>побед</div>
+                    <div style="margin-top: 10px; color: #666; font-size: 0.9em;">
+                        Ставок: ${stats[participant].totalBets}<br>
+                        Проигрышей: ${stats[participant].losses}
+                    </div>
+                `;
+                statsGrid.appendChild(card);
+            });
+        }
+
+        function updateHistory() {
+            const historyBody = document.getElementById('historyBody');
+            historyBody.innerHTML = '';
+
+            const sortedDays = Object.entries(data.days)
+                .filter(([_, day]) => day.actualTime || day.absent)
+                .sort((a, b) => b[0].localeCompare(a[0]));
+
+            sortedDays.forEach(([dateKey, day]) => {
+                const date = new Date(dateKey);
+                const dateStr = date.toLocaleDateString('ru-RU');
+
+                if (day.absent) {
+                    const row = document.createElement('tr');
+                    row.className = 'no-show';
+                    row.innerHTML = `
+                        <td>${dateStr}</td>
+                        <td><span class="status-badge badge-absent">Не пришел</span></td>
+                        <td>-</td>
+                        <td colspan="3" style="text-align: center; color: #856404;">Все ставки проиграны</td>
+                    `;
+                    historyBody.appendChild(row);
+                    return;
+                }
+
+                const winner = calculateWinner(day.bets, day.actualTime, day.absent);
+                
+                if (!winner) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${dateStr}</td>
+                        <td><span class="status-badge badge-arrived">Пришел</span></td>
+                        <td>${day.actualTime}</td>
+                        <td colspan="3" style="text-align: center; color: #999;">Нет победителя (все дисквалифицированы)</td>
+                    `;
+                    historyBody.appendChild(row);
+                    return;
+                }
+                
+                const winnerBet = day.bets.find(b => b.participant === winner);
+                
+                const actualMin = timeToMinutes(day.actualTime);
+                const betMin = timeToMinutes(winnerBet.time);
+                const diff = Math.abs(actualMin - betMin);
+
+                const row = document.createElement('tr');
+                row.className = 'winner';
+                row.innerHTML = `
+                    <td>${dateStr}</td>
+                    <td><span class="status-badge badge-arrived">Пришел</span></td>
+                    <td>${day.actualTime}</td>
+                    <td><strong>${winner}</strong></td>
+                    <td>${winnerBet.time}</td>
+                    <td>${diff} мин</td>
+                `;
+                historyBody.appendChild(row);
+            });
+        }
+
+        function showRating(period) {
+            currentRatingPeriod = period;
+            
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            updateRating();
+        }
+
+        function updateRating() {
+            const now = new Date();
+            let startDate = new Date();
+            
+            switch(currentRatingPeriod) {
+                case 'week':
+                    startDate.setDate(now.getDate() - 7);
+                    break;
+                case 'month':
+                    startDate.setMonth(now.getMonth() - 1);
+                    break;
+                case 'year':
+                    startDate.setFullYear(now.getFullYear() - 1);
+                    break;
+                case 'all':
+                    startDate = new Date(0);
+                    break;
+            }
+            
+            const startDateKey = getDateKey(startDate);
+            
+            const stats = {};
+            PARTICIPANTS.forEach(p => {
+                stats[p] = { wins: 0, totalBets: 0 };
+            });
+
+            Object.entries(data.days).forEach(([dateKey, day]) => {
+                if (dateKey >= startDateKey) {
+                    if (day.actualTime && !day.absent) {
+                        const winner = calculateWinner(day.bets, day.actualTime, day.absent);
+                        if (winner) {
+                            stats[winner].wins++;
+                        }
+                    }
+                    day.bets.forEach(bet => {
+                        stats[bet.participant].totalBets++;
+                    });
+                }
+            });
+
+            const ratingList = document.getElementById('ratingList');
+            ratingList.innerHTML = '';
+
+            const sortedStats = Object.entries(stats).sort((a, b) => b[1].wins - a[1].wins);
+            
+            sortedStats.forEach(([participant, stat], index) => {
+                const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+                const item = document.createElement('div');
+                item.className = 'rating-item';
+                item.innerHTML = `
+                    <div class="rating-position">${medals[index] || (index + 1)}</div>
+                    <div class="rating-name">${participant}</div>
+                    <div class="rating-wins">${stat.wins} побед</div>
+                `;
+                ratingList.appendChild(item);
+            });
+        }
+
+        updateDisplay();
+    </script>
+</body>
+</html>
